@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <RootNamespace>SmartSearchSystem.Api</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- عميل OpenSearch منخفض المستوى (تحكم كامل بصيغة الاستعلامات JSON: knn, aggregations...) -->
+    <PackageReference Include="OpenSearch.Net" Version="2.*" />
+
+    <!-- الوصول إلى SQL Server -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.*" />
+    <PackageReference Include="Dapper" Version="2.*" />
+
+    <!-- Swagger لتوثيق الـ API أثناء التطوير -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.*" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,34 @@
+# تشغيل: docker compose up -d
+# OpenSearch سيكون متاحاً على http://localhost:9200
+# OpenSearch Dashboards (اختياري، لاستكشاف الفهرس بصرياً) على http://localhost:5601
+
+version: "3.8"
+
+services:
+  opensearch:
+    image: opensearchproject/opensearch:2.16.0
+    container_name: opensearch-node
+    environment:
+      - discovery.type=single-node
+      - plugins.security.disabled=true      # لتبسيط بيئة التطوير المحلية فقط - لا تستخدمها في الإنتاج
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
+      - DISABLE_INSTALL_DEMO_CONFIG=true
+    ports:
+      - "9200:9200"
+      - "9600:9600"
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:2.16.0
+    container_name: opensearch-dashboards
+    environment:
+      - OPENSEARCH_HOSTS=["http://opensearch:9200"]
+      - DISABLE_SECURITY_DASHBOARDS_PLUGIN=true
+    ports:
+      - "5601:5601"
+    depends_on:
+      - opensearch
+
+volumes:
+  opensearch-data:
